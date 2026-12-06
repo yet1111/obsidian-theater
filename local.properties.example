@@ -1,0 +1,9 @@
+# Copy this file to local.properties if ANDROID_HOME is not set in your environment.
+# NEVER commit local.properties or keystore credentials to Git.
+sdk.dir=/path/to/your/Android/sdk
+
+# Optional release signing (or pass via ZHIJIAN_RELEASE_* environment variables):
+# release.storeFile=/path/to/release.jks
+# release.storePassword=change-me
+# release.keyAlias=release
+# release.keyPassword=change-me

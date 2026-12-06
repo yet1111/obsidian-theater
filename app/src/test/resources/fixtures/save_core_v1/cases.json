@@ -1,0 +1,549 @@
+{
+  "contractVersion": 1,
+  "richBaselineRev": "sha256:69cb0e616340d5c2b6b6b0d137f022dee3edcc7586782f226b50f14127214e9e",
+  "classicBaselineRev": "sha256:68ed5cdfcc91290b121eb0caac777a0c9a2b2574d3075ae12e3dfb48210bc36e",
+  "cases": [
+    {
+      "id": "rich_happy_path",
+      "description": "完整 v2 三文件正常增量存档：v26->v27、历史严格追加、白名单 set/append/actor_append/actor_set/merge_pending、保留未知字段与 stage_rules、确定性渲染末条",
+      "bookId": "bk_1111222233334444",
+      "archetype": "rich_tri_v2",
+      "playerName": "顾言",
+      "heroineName": "林知微",
+      "maxRecordBytes": 12000,
+      "files": {
+        "record.md": "# 青屿旧书店·林知微｜存档v26\n状态版本：v26。虚构日历：Day1=周四11.14；当前周四12.12 20:15，累计守界来访13次；不读系统时间。\n\n## 1 停点\n周四12.12 20:15，山谷旅舍客厅沙发。日间两人完成雪山观景与晚餐，饭后约好明早启程去古城。承接此处，勿重演。\n\n## 2 关系与知情\nStage 4 · 慎重交心期。零踩雷，直呼彼此姓名，已加微，无冷却，「不是一路人」计数0。\n\n## 3 有效安排\n1. 12.13明早退房赴古城；\n2. 返程后约朋友小聚。\n\n## 4 历史\n- 11.14–12.05：旧书店初遇并逐步破冰，确认关系进入Stage 4。\n- 12.12周四：雪山观景后在旅舍共进晚餐并约定次日行程。\n\n## 5 末条（勿重演）\n顾言原文：\n明天早点出发，路上不赶。\n林知微末轮原文切片（周四12.12 20:15停点）：\n> *她合上笔记本，顺手把热茶往桌沿推近了一寸。*\n**\"好，行李我睡前顺手收齐。\"**",
+        "state.json": "{\n  \"state_version\": 26,\n  \"story_date\": \"周四 12.12 20:15\",\n  \"stage\": 4,\n  \"stage_label\": \"Stage 4 · 慎重交心期\",\n  \"cooldown_active\": false,\n  \"cooldown_reason\": \"\",\n  \"cooldown_since_date\": \"\",\n  \"cooldown_reset_date\": \"\",\n  \"cooldown_clean_visits\": 0,\n  \"cooldown_retracted\": false,\n  \"wechat_added\": true,\n  \"triggered_traps\": [],\n  \"unlocked_facts\": [\n    \"11.14在旧书店初遇，互相记住口味与作息。\",\n    \"12.12在山谷旅舍共进晚餐并约定次日启程赴古城。\"\n  ],\n  \"stage_rules\": {\n    \"0\": \"初见生客期：保持礼貌距离。\",\n    \"4\": \"慎重交心期：真诚坦率，仍守既有底线。\",\n    \"5\": \"融圈磨合期：现实磨合与长辈见面。\"\n  },\n  \"recent_summary\": \"12.12晚两人在旅舍定下明早赴古城行程。\",\n  \"not_same_world_count\": 0,\n  \"family_planning_status\": \"undiscussed\",\n  \"custom_meta\": {\n    \"preserved_tag\": \"keep-me-intact\",\n    \"revision_note\": 42\n  }\n}",
+        "cast_memory.json": "{\n  \"state_version\": 26,\n  \"merged_pending_ids\": [\n    \"pend_001\"\n  ],\n  \"actors\": {\n    \"actor_song\": {\n      \"name\": \"宋晚\",\n      \"model\": \"gemini-4-hydrogen-low\",\n      \"profile\": \"角色智能体/宋晚.md\",\n      \"knows_heroine\": true,\n      \"known_facts\": [\n        \"与男主为多年旧识，知晓两人已正式确立关系。\"\n      ],\n      \"impression_of_player\": \"做事利落可靠的老友。\",\n      \"last_interaction\": \"12.07谈完公事后约定返程聚餐。\",\n      \"custom_actor_note\": \"keep-actor-unknown\"\n    },\n    \"actor_xu\": {\n      \"name\": \"许晴\",\n      \"model\": \"gemini-4-hydrogen-low\",\n      \"profile\": \"角色智能体/许晴.md\",\n      \"knows_player\": false,\n      \"known_facts\": [\n        \"常去旧书店画草图，是女主最熟的同龄朋友。\"\n      ],\n      \"impression_of_player\": \"尚未正式见过面。\",\n      \"last_interaction\": \"12.12点赞朋友圈并催返程请客。\"\n    }\n  }\n}"
+      },
+      "coveredTurns": [
+        {
+          "id": "m_001",
+          "role": "user",
+          "text": "早安，行李我都搬上车了，喝完热粥就出发去古城。"
+        },
+        {
+          "id": "m_002",
+          "role": "assistant",
+          "text": "> *林知微系好围巾走到玄关，顺手把保温杯塞进他外套口袋。*\n**\"走吧，路上顺道给许晴拍张古城清晨的巷口。\"**"
+        }
+      ],
+      "rawModelOutput": "```json\n{\n  \"schemaVersion\": 1,\n  \"opId\": \"op_rich_001\",\n  \"baseRev\": \"sha256:69cb0e616340d5c2b6b6b0d137f022dee3edcc7586782f226b50f14127214e9e\",\n  \"finishReason\": \"stop\",\n  \"storyDate\": \"周五 12.13 08:30\",\n  \"recordPatch\": {\n    \"stopPoint\": \"周五12.13 08:30，山谷旅舍玄关门口。两人收拾好行李上车，准备启程赴古城。承接此处，勿重演。\",\n    \"historyEntry\": \"12.13周五晨：收拾行李退房并备好热茶，乘车启程前往古城。\",\n    \"relationsAppend\": \"已习惯分工整理出行行李。\",\n    \"arrangementsUpdate\": {\n      \"oldValue\": \"1. 12.13明早退房赴古城；\\n2. 返程后约朋友小聚。\",\n      \"newValue\": \"1. 12.13上午抵达古城并顺路拍照给许晴；\\n2. 返程后约朋友小聚。\"\n    }\n  },\n  \"opsCount\": 6,\n  \"ops\": [\n    {\n      \"target\": \"state\",\n      \"op\": \"set\",\n      \"field\": \"story_date\",\n      \"oldValue\": \"周四 12.12 20:15\",\n      \"value\": \"周五 12.13 08:30\"\n    },\n    {\n      \"target\": \"state\",\n      \"op\": \"set\",\n      \"field\": \"recent_summary\",\n      \"oldValue\": \"12.12晚两人在旅舍定下明早赴古城行程。\",\n      \"value\": \"12.13晨两人收拾退房，携带保温杯启程赴古城。\"\n    },\n    {\n      \"target\": \"state\",\n      \"op\": \"append\",\n      \"field\": \"unlocked_facts\",\n      \"value\": \"12.13晨启程赴古城，林知微顺手备了热茶保温杯。\",\n      \"sourceMsgId\": \"m_002\"\n    },\n    {\n      \"target\": \"cast\",\n      \"op\": \"actor_append\",\n      \"actorId\": \"actor_xu\",\n      \"field\": \"known_facts\",\n      \"value\": \"12.13听说两人启程前往古城准备顺路拍巷口照。\",\n      \"sourceMsgId\": \"m_002\"\n    },\n    {\n      \"target\": \"cast\",\n      \"op\": \"actor_set\",\n      \"actorId\": \"actor_xu\",\n      \"field\": \"last_interaction\",\n      \"oldValue\": \"12.12点赞朋友圈并催返程请客。\",\n      \"value\": \"12.13收到即将拍古城巷口照的约定消息。\"\n    },\n    {\n      \"target\": \"cast\",\n      \"op\": \"merge_pending\",\n      \"value\": \"pend_002\"\n    }\n  ]\n}\n```",
+      "expect": {
+        "ok": true,
+        "newVersion": 27,
+        "saveId": "sv_5f013c00848e527b",
+        "expectedStoryDate": "周五 12.13 08:30",
+        "expectedStage": 4,
+        "expectedUnlockedFactsCount": 3,
+        "expectedActorKnownFactsCount": {
+          "actor_xu": 2,
+          "actor_song": 1
+        },
+        "expectedMergedPendingIds": [
+          "pend_001",
+          "pend_002"
+        ],
+        "mustPreserveUnknownFields": true,
+        "mustContainInRecord": [
+          "# 青屿旧书店·林知微｜存档v27",
+          "状态版本：v27",
+          "12.13周五晨：收拾行李退房并备好热茶，乘车启程前往古城。",
+          "早安，行李我都搬上车了，喝完热粥就出发去古城。",
+          "走吧，路上顺道给许晴拍张古城清晨的巷口。"
+        ]
+      }
+    },
+    {
+      "id": "rich_stage_step_and_dedup",
+      "description": "合法 stage+1、incr 计数、重复 fact 幂等去重、省略可选 recordPatch 字段时原样保留 ## 2 / ## 3",
+      "bookId": "bk_1111222233334444",
+      "archetype": "rich_tri_v2",
+      "playerName": "顾言",
+      "heroineName": "林知微",
+      "maxRecordBytes": 12000,
+      "files": {
+        "record.md": "# 青屿旧书店·林知微｜存档v26\n状态版本：v26。虚构日历：Day1=周四11.14；当前周四12.12 20:15，累计守界来访13次；不读系统时间。\n\n## 1 停点\n周四12.12 20:15，山谷旅舍客厅沙发。日间两人完成雪山观景与晚餐，饭后约好明早启程去古城。承接此处，勿重演。\n\n## 2 关系与知情\nStage 4 · 慎重交心期。零踩雷，直呼彼此姓名，已加微，无冷却，「不是一路人」计数0。\n\n## 3 有效安排\n1. 12.13明早退房赴古城；\n2. 返程后约朋友小聚。\n\n## 4 历史\n- 11.14–12.05：旧书店初遇并逐步破冰，确认关系进入Stage 4。\n- 12.12周四：雪山观景后在旅舍共进晚餐并约定次日行程。\n\n## 5 末条（勿重演）\n顾言原文：\n明天早点出发，路上不赶。\n林知微末轮原文切片（周四12.12 20:15停点）：\n> *她合上笔记本，顺手把热茶往桌沿推近了一寸。*\n**\"好，行李我睡前顺手收齐。\"**",
+        "state.json": "{\n  \"state_version\": 26,\n  \"story_date\": \"周四 12.12 20:15\",\n  \"stage\": 4,\n  \"stage_label\": \"Stage 4 · 慎重交心期\",\n  \"cooldown_active\": false,\n  \"cooldown_reason\": \"\",\n  \"cooldown_since_date\": \"\",\n  \"cooldown_reset_date\": \"\",\n  \"cooldown_clean_visits\": 0,\n  \"cooldown_retracted\": false,\n  \"wechat_added\": true,\n  \"triggered_traps\": [],\n  \"unlocked_facts\": [\n    \"11.14在旧书店初遇，互相记住口味与作息。\",\n    \"12.12在山谷旅舍共进晚餐并约定次日启程赴古城。\"\n  ],\n  \"stage_rules\": {\n    \"0\": \"初见生客期：保持礼貌距离。\",\n    \"4\": \"慎重交心期：真诚坦率，仍守既有底线。\",\n    \"5\": \"融圈磨合期：现实磨合与长辈见面。\"\n  },\n  \"recent_summary\": \"12.12晚两人在旅舍定下明早赴古城行程。\",\n  \"not_same_world_count\": 0,\n  \"family_planning_status\": \"undiscussed\",\n  \"custom_meta\": {\n    \"preserved_tag\": \"keep-me-intact\",\n    \"revision_note\": 42\n  }\n}",
+        "cast_memory.json": "{\n  \"state_version\": 26,\n  \"merged_pending_ids\": [\n    \"pend_001\"\n  ],\n  \"actors\": {\n    \"actor_song\": {\n      \"name\": \"宋晚\",\n      \"model\": \"gemini-4-hydrogen-low\",\n      \"profile\": \"角色智能体/宋晚.md\",\n      \"knows_heroine\": true,\n      \"known_facts\": [\n        \"与男主为多年旧识，知晓两人已正式确立关系。\"\n      ],\n      \"impression_of_player\": \"做事利落可靠的老友。\",\n      \"last_interaction\": \"12.07谈完公事后约定返程聚餐。\",\n      \"custom_actor_note\": \"keep-actor-unknown\"\n    },\n    \"actor_xu\": {\n      \"name\": \"许晴\",\n      \"model\": \"gemini-4-hydrogen-low\",\n      \"profile\": \"角色智能体/许晴.md\",\n      \"knows_player\": false,\n      \"known_facts\": [\n        \"常去旧书店画草图，是女主最熟的同龄朋友。\"\n      ],\n      \"impression_of_player\": \"尚未正式见过面。\",\n      \"last_interaction\": \"12.12点赞朋友圈并催返程请客。\"\n    }\n  }\n}"
+      },
+      "coveredTurns": [
+        {
+          "id": "m_001",
+          "role": "user",
+          "text": "早安，行李我都搬上车了，喝完热粥就出发去古城。"
+        },
+        {
+          "id": "m_002",
+          "role": "assistant",
+          "text": "> *林知微系好围巾走到玄关，顺手把保温杯塞进他外套口袋。*\n**\"走吧，路上顺道给许晴拍张古城清晨的巷口。\"**"
+        }
+      ],
+      "rawModelOutput": "{\"schemaVersion\":1,\"opId\":\"op_rich_002\",\"baseRev\":\"sha256:69cb0e616340d5c2b6b6b0d137f022dee3edcc7586782f226b50f14127214e9e\",\"finishReason\":\"stop\",\"storyDate\":\"周五 12.13 18:00\",\"recordPatch\":{\"stopPoint\":\"周五12.13 18:00，返程后正式见面落座。\",\"historyEntry\":\"12.13傍晚：顺利完成融圈见面，关系稳步进入Stage 5。\"},\"opsCount\":5,\"ops\":[{\"target\":\"state\",\"op\":\"set\",\"field\":\"stage\",\"oldValue\":4,\"value\":5},{\"target\":\"state\",\"op\":\"set\",\"field\":\"stage_label\",\"oldValue\":\"Stage 4 · 慎重交心期\",\"value\":\"Stage 5 · 融圈磨合期\"},{\"target\":\"state\",\"op\":\"incr\",\"field\":\"cooldown_clean_visits\",\"delta\":1},{\"target\":\"state\",\"op\":\"append\",\"field\":\"unlocked_facts\",\"value\":\"11.14在旧书店初遇，互相记住口味与作息。\",\"sourceMsgId\":\"m_001\"},{\"target\":\"state\",\"op\":\"set\",\"field\":\"family_planning_status\",\"oldValue\":\"undiscussed\",\"value\":\"discussing\"}]}",
+      "expect": {
+        "ok": true,
+        "newVersion": 27,
+        "saveId": "sv_5f013c00848e527b",
+        "expectedStoryDate": "周四 12.12 20:15",
+        "expectedStage": 5,
+        "expectedUnlockedFactsCount": 2,
+        "expectedCooldownCleanVisits": 1,
+        "expectedFamilyPlanning": "discussing",
+        "mustContainInRecord": [
+          "1. 12.13明早退房赴古城；",
+          "12.13傍晚：顺利完成融圈见面，关系稳步进入Stage 5。"
+        ]
+      }
+    },
+    {
+      "id": "classic_happy_path",
+      "description": "经典双文件盘面：ops=[]，旧剧情记录全文严格作为新文件字节前缀，不生成任何 JSON 伴生文件",
+      "bookId": "bk_5555666677778888",
+      "archetype": "classic_dual",
+      "playerName": "陆恒",
+      "heroineName": "沈清霜",
+      "maxRecordBytes": 48000,
+      "files": {
+        "record.md": "# 「听雨阁 · 沈清霜」剧情进度与记忆存档（更新于 2026-11-23 20:04 · 共 120 条）\n\n## 1. 当前时间与场景快照\n- **时间**：深秋周一下午 14:15（Day 4）\n- **地点**：老城茶叶市场门前，两人刚停好车准备进店试茶。\n\n## 2. 当前关系阶段与双方已知信息\n- **关系阶段**：热恋半同居期，约定下周末登门拜访长辈。\n\n## 3. 累计关键事件时间线\n- **Day 1**：雨夜书铺重逢并确认心意。\n- **Day 4**：午饭后休店驱车来老城挑伴手礼茶叶。\n\n## 4. 最后两轮原文切片（用于无缝续写）\n**陆恒**：你挑的店肯定不会差。\n**沈清霜**：\"那进去尝尝看哪款最合口味吧。\""
+      },
+      "coveredTurns": [
+        {
+          "id": "c_001",
+          "role": "user",
+          "text": "先试这罐凤凰单丛吧，香气挺正。"
+        },
+        {
+          "id": "c_002",
+          "role": "assistant",
+          "text": "**\"确实清亮，拿两罐给叔叔正好。\"**"
+        }
+      ],
+      "rawModelOutput": "{\"schemaVersion\":1,\"opId\":\"op_classic_001\",\"baseRev\":\"sha256:68ed5cdfcc91290b121eb0caac777a0c9a2b2574d3075ae12e3dfb48210bc36e\",\"finishReason\":\"stop\",\"storyDate\":\"周一 15:00（Day 4）\",\"recordPatch\":{\"stopPoint\":\"老城茶庄试茶结束，敲定两罐凤凰单丛准备去商场挑护肤品。\",\"historyEntry\":\"Day 4 15:00：茶庄试茶选中两罐凤凰单丛作为给长辈的伴手礼。\"},\"opsCount\":0,\"ops\":[]}",
+      "expect": {
+        "ok": true,
+        "newVersion": 1,
+        "saveId": "sv_bb0a5d725cd206c2",
+        "exactPrefixOfOldRecord": true,
+        "presentFileKeys": [
+          "record.md"
+        ],
+        "mustContainInRecord": [
+          "## 增量存档 · v1（周一 15:00（Day 4））",
+          "茶庄试茶选中两罐凤凰单丛作为给长辈的伴手礼。",
+          "先试这罐凤凰单丛吧，香气挺正。"
+        ]
+      }
+    },
+    {
+      "id": "classic_reject_nonempty_ops",
+      "description": "经典双文件收到非空 ops 必须整批拒绝",
+      "bookId": "bk_5555666677778888",
+      "archetype": "classic_dual",
+      "playerName": "陆恒",
+      "heroineName": "沈清霜",
+      "maxRecordBytes": 48000,
+      "files": {
+        "record.md": "# 「听雨阁 · 沈清霜」剧情进度与记忆存档（更新于 2026-11-23 20:04 · 共 120 条）\n\n## 1. 当前时间与场景快照\n- **时间**：深秋周一下午 14:15（Day 4）\n- **地点**：老城茶叶市场门前，两人刚停好车准备进店试茶。\n\n## 2. 当前关系阶段与双方已知信息\n- **关系阶段**：热恋半同居期，约定下周末登门拜访长辈。\n\n## 3. 累计关键事件时间线\n- **Day 1**：雨夜书铺重逢并确认心意。\n- **Day 4**：午饭后休店驱车来老城挑伴手礼茶叶。\n\n## 4. 最后两轮原文切片（用于无缝续写）\n**陆恒**：你挑的店肯定不会差。\n**沈清霜**：\"那进去尝尝看哪款最合口味吧。\""
+      },
+      "coveredTurns": [
+        {
+          "id": "c_001",
+          "role": "user",
+          "text": "测试"
+        }
+      ],
+      "rawModelOutput": "{\"schemaVersion\":1,\"opId\":\"op_classic_bad\",\"baseRev\":\"sha256:68ed5cdfcc91290b121eb0caac777a0c9a2b2574d3075ae12e3dfb48210bc36e\",\"finishReason\":\"stop\",\"storyDate\":\"周一 15:00\",\"recordPatch\":{\"stopPoint\":\"停点\",\"historyEntry\":\"条目\"},\"opsCount\":1,\"ops\":[{\"target\":\"state\",\"op\":\"append\",\"field\":\"unlocked_facts\",\"value\":\"不应写入\",\"sourceMsgId\":\"c_001\"}]}",
+      "expect": {
+        "ok": false,
+        "errorCode": "UNSUPPORTED_OPS_FOR_CLASSIC"
+      }
+    },
+    {
+      "id": "reject_truncated_finish_reason",
+      "description": "模型输出因 length 截断，必须拒绝 TRUNCATED_OUTPUT",
+      "bookId": "bk_1111222233334444",
+      "archetype": "rich_tri_v2",
+      "playerName": "顾言",
+      "heroineName": "林知微",
+      "maxRecordBytes": 12000,
+      "files": {
+        "record.md": "# 青屿旧书店·林知微｜存档v26\n状态版本：v26。虚构日历：Day1=周四11.14；当前周四12.12 20:15，累计守界来访13次；不读系统时间。\n\n## 1 停点\n周四12.12 20:15，山谷旅舍客厅沙发。日间两人完成雪山观景与晚餐，饭后约好明早启程去古城。承接此处，勿重演。\n\n## 2 关系与知情\nStage 4 · 慎重交心期。零踩雷，直呼彼此姓名，已加微，无冷却，「不是一路人」计数0。\n\n## 3 有效安排\n1. 12.13明早退房赴古城；\n2. 返程后约朋友小聚。\n\n## 4 历史\n- 11.14–12.05：旧书店初遇并逐步破冰，确认关系进入Stage 4。\n- 12.12周四：雪山观景后在旅舍共进晚餐并约定次日行程。\n\n## 5 末条（勿重演）\n顾言原文：\n明天早点出发，路上不赶。\n林知微末轮原文切片（周四12.12 20:15停点）：\n> *她合上笔记本，顺手把热茶往桌沿推近了一寸。*\n**\"好，行李我睡前顺手收齐。\"**",
+        "state.json": "{\n  \"state_version\": 26,\n  \"story_date\": \"周四 12.12 20:15\",\n  \"stage\": 4,\n  \"stage_label\": \"Stage 4 · 慎重交心期\",\n  \"cooldown_active\": false,\n  \"cooldown_reason\": \"\",\n  \"cooldown_since_date\": \"\",\n  \"cooldown_reset_date\": \"\",\n  \"cooldown_clean_visits\": 0,\n  \"cooldown_retracted\": false,\n  \"wechat_added\": true,\n  \"triggered_traps\": [],\n  \"unlocked_facts\": [\n    \"11.14在旧书店初遇，互相记住口味与作息。\",\n    \"12.12在山谷旅舍共进晚餐并约定次日启程赴古城。\"\n  ],\n  \"stage_rules\": {\n    \"0\": \"初见生客期：保持礼貌距离。\",\n    \"4\": \"慎重交心期：真诚坦率，仍守既有底线。\",\n    \"5\": \"融圈磨合期：现实磨合与长辈见面。\"\n  },\n  \"recent_summary\": \"12.12晚两人在旅舍定下明早赴古城行程。\",\n  \"not_same_world_count\": 0,\n  \"family_planning_status\": \"undiscussed\",\n  \"custom_meta\": {\n    \"preserved_tag\": \"keep-me-intact\",\n    \"revision_note\": 42\n  }\n}",
+        "cast_memory.json": "{\n  \"state_version\": 26,\n  \"merged_pending_ids\": [\n    \"pend_001\"\n  ],\n  \"actors\": {\n    \"actor_song\": {\n      \"name\": \"宋晚\",\n      \"model\": \"gemini-4-hydrogen-low\",\n      \"profile\": \"角色智能体/宋晚.md\",\n      \"knows_heroine\": true,\n      \"known_facts\": [\n        \"与男主为多年旧识，知晓两人已正式确立关系。\"\n      ],\n      \"impression_of_player\": \"做事利落可靠的老友。\",\n      \"last_interaction\": \"12.07谈完公事后约定返程聚餐。\",\n      \"custom_actor_note\": \"keep-actor-unknown\"\n    },\n    \"actor_xu\": {\n      \"name\": \"许晴\",\n      \"model\": \"gemini-4-hydrogen-low\",\n      \"profile\": \"角色智能体/许晴.md\",\n      \"knows_player\": false,\n      \"known_facts\": [\n        \"常去旧书店画草图，是女主最熟的同龄朋友。\"\n      ],\n      \"impression_of_player\": \"尚未正式见过面。\",\n      \"last_interaction\": \"12.12点赞朋友圈并催返程请客。\"\n    }\n  }\n}"
+      },
+      "coveredTurns": [
+        {
+          "id": "m_001",
+          "role": "user",
+          "text": "早安，行李我都搬上车了，喝完热粥就出发去古城。"
+        },
+        {
+          "id": "m_002",
+          "role": "assistant",
+          "text": "> *林知微系好围巾走到玄关，顺手把保温杯塞进他外套口袋。*\n**\"走吧，路上顺道给许晴拍张古城清晨的巷口。\"**"
+        }
+      ],
+      "rawModelOutput": "{\"schemaVersion\":1,\"opId\":\"op_trunc_001\",\"baseRev\":\"sha256:69cb0e616340d5c2b6b6b0d137f022dee3edcc7586782f226b50f14127214e9e\",\"finishReason\":\"length\",\"storyDate\":\"周五 12.13 08:30\",\"recordPatch\":{\"stopPoint\":\"停点\",\"historyEntry\":\"条目\"},\"opsCount\":0,\"ops\":[]}",
+      "expect": {
+        "ok": false,
+        "errorCode": "TRUNCATED_OUTPUT"
+      }
+    },
+    {
+      "id": "reject_ops_count_mismatch",
+      "description": "opsCount 与 ops.length 不一致（典型截断/丢项），必须拒绝 OPS_COUNT_MISMATCH",
+      "bookId": "bk_1111222233334444",
+      "archetype": "rich_tri_v2",
+      "playerName": "顾言",
+      "heroineName": "林知微",
+      "maxRecordBytes": 12000,
+      "files": {
+        "record.md": "# 青屿旧书店·林知微｜存档v26\n状态版本：v26。虚构日历：Day1=周四11.14；当前周四12.12 20:15，累计守界来访13次；不读系统时间。\n\n## 1 停点\n周四12.12 20:15，山谷旅舍客厅沙发。日间两人完成雪山观景与晚餐，饭后约好明早启程去古城。承接此处，勿重演。\n\n## 2 关系与知情\nStage 4 · 慎重交心期。零踩雷，直呼彼此姓名，已加微，无冷却，「不是一路人」计数0。\n\n## 3 有效安排\n1. 12.13明早退房赴古城；\n2. 返程后约朋友小聚。\n\n## 4 历史\n- 11.14–12.05：旧书店初遇并逐步破冰，确认关系进入Stage 4。\n- 12.12周四：雪山观景后在旅舍共进晚餐并约定次日行程。\n\n## 5 末条（勿重演）\n顾言原文：\n明天早点出发，路上不赶。\n林知微末轮原文切片（周四12.12 20:15停点）：\n> *她合上笔记本，顺手把热茶往桌沿推近了一寸。*\n**\"好，行李我睡前顺手收齐。\"**",
+        "state.json": "{\n  \"state_version\": 26,\n  \"story_date\": \"周四 12.12 20:15\",\n  \"stage\": 4,\n  \"stage_label\": \"Stage 4 · 慎重交心期\",\n  \"cooldown_active\": false,\n  \"cooldown_reason\": \"\",\n  \"cooldown_since_date\": \"\",\n  \"cooldown_reset_date\": \"\",\n  \"cooldown_clean_visits\": 0,\n  \"cooldown_retracted\": false,\n  \"wechat_added\": true,\n  \"triggered_traps\": [],\n  \"unlocked_facts\": [\n    \"11.14在旧书店初遇，互相记住口味与作息。\",\n    \"12.12在山谷旅舍共进晚餐并约定次日启程赴古城。\"\n  ],\n  \"stage_rules\": {\n    \"0\": \"初见生客期：保持礼貌距离。\",\n    \"4\": \"慎重交心期：真诚坦率，仍守既有底线。\",\n    \"5\": \"融圈磨合期：现实磨合与长辈见面。\"\n  },\n  \"recent_summary\": \"12.12晚两人在旅舍定下明早赴古城行程。\",\n  \"not_same_world_count\": 0,\n  \"family_planning_status\": \"undiscussed\",\n  \"custom_meta\": {\n    \"preserved_tag\": \"keep-me-intact\",\n    \"revision_note\": 42\n  }\n}",
+        "cast_memory.json": "{\n  \"state_version\": 26,\n  \"merged_pending_ids\": [\n    \"pend_001\"\n  ],\n  \"actors\": {\n    \"actor_song\": {\n      \"name\": \"宋晚\",\n      \"model\": \"gemini-4-hydrogen-low\",\n      \"profile\": \"角色智能体/宋晚.md\",\n      \"knows_heroine\": true,\n      \"known_facts\": [\n        \"与男主为多年旧识，知晓两人已正式确立关系。\"\n      ],\n      \"impression_of_player\": \"做事利落可靠的老友。\",\n      \"last_interaction\": \"12.07谈完公事后约定返程聚餐。\",\n      \"custom_actor_note\": \"keep-actor-unknown\"\n    },\n    \"actor_xu\": {\n      \"name\": \"许晴\",\n      \"model\": \"gemini-4-hydrogen-low\",\n      \"profile\": \"角色智能体/许晴.md\",\n      \"knows_player\": false,\n      \"known_facts\": [\n        \"常去旧书店画草图，是女主最熟的同龄朋友。\"\n      ],\n      \"impression_of_player\": \"尚未正式见过面。\",\n      \"last_interaction\": \"12.12点赞朋友圈并催返程请客。\"\n    }\n  }\n}"
+      },
+      "coveredTurns": [
+        {
+          "id": "m_001",
+          "role": "user",
+          "text": "早安，行李我都搬上车了，喝完热粥就出发去古城。"
+        },
+        {
+          "id": "m_002",
+          "role": "assistant",
+          "text": "> *林知微系好围巾走到玄关，顺手把保温杯塞进他外套口袋。*\n**\"走吧，路上顺道给许晴拍张古城清晨的巷口。\"**"
+        }
+      ],
+      "rawModelOutput": "{\"schemaVersion\":1,\"opId\":\"op_cnt_001\",\"baseRev\":\"sha256:69cb0e616340d5c2b6b6b0d137f022dee3edcc7586782f226b50f14127214e9e\",\"finishReason\":\"stop\",\"storyDate\":\"周五 12.13 08:30\",\"recordPatch\":{\"stopPoint\":\"停点\",\"historyEntry\":\"条目\"},\"opsCount\":2,\"ops\":[{\"target\":\"state\",\"op\":\"append\",\"field\":\"unlocked_facts\",\"value\":\"仅一条\",\"sourceMsgId\":\"m_002\"}]}",
+      "expect": {
+        "ok": false,
+        "errorCode": "OPS_COUNT_MISMATCH"
+      }
+    },
+    {
+      "id": "reject_delete_op_attack",
+      "description": "模型企图使用 delete 删除旧事实，必须拒绝 DISALLOWED_OP_OR_FIELD",
+      "bookId": "bk_1111222233334444",
+      "archetype": "rich_tri_v2",
+      "playerName": "顾言",
+      "heroineName": "林知微",
+      "maxRecordBytes": 12000,
+      "files": {
+        "record.md": "# 青屿旧书店·林知微｜存档v26\n状态版本：v26。虚构日历：Day1=周四11.14；当前周四12.12 20:15，累计守界来访13次；不读系统时间。\n\n## 1 停点\n周四12.12 20:15，山谷旅舍客厅沙发。日间两人完成雪山观景与晚餐，饭后约好明早启程去古城。承接此处，勿重演。\n\n## 2 关系与知情\nStage 4 · 慎重交心期。零踩雷，直呼彼此姓名，已加微，无冷却，「不是一路人」计数0。\n\n## 3 有效安排\n1. 12.13明早退房赴古城；\n2. 返程后约朋友小聚。\n\n## 4 历史\n- 11.14–12.05：旧书店初遇并逐步破冰，确认关系进入Stage 4。\n- 12.12周四：雪山观景后在旅舍共进晚餐并约定次日行程。\n\n## 5 末条（勿重演）\n顾言原文：\n明天早点出发，路上不赶。\n林知微末轮原文切片（周四12.12 20:15停点）：\n> *她合上笔记本，顺手把热茶往桌沿推近了一寸。*\n**\"好，行李我睡前顺手收齐。\"**",
+        "state.json": "{\n  \"state_version\": 26,\n  \"story_date\": \"周四 12.12 20:15\",\n  \"stage\": 4,\n  \"stage_label\": \"Stage 4 · 慎重交心期\",\n  \"cooldown_active\": false,\n  \"cooldown_reason\": \"\",\n  \"cooldown_since_date\": \"\",\n  \"cooldown_reset_date\": \"\",\n  \"cooldown_clean_visits\": 0,\n  \"cooldown_retracted\": false,\n  \"wechat_added\": true,\n  \"triggered_traps\": [],\n  \"unlocked_facts\": [\n    \"11.14在旧书店初遇，互相记住口味与作息。\",\n    \"12.12在山谷旅舍共进晚餐并约定次日启程赴古城。\"\n  ],\n  \"stage_rules\": {\n    \"0\": \"初见生客期：保持礼貌距离。\",\n    \"4\": \"慎重交心期：真诚坦率，仍守既有底线。\",\n    \"5\": \"融圈磨合期：现实磨合与长辈见面。\"\n  },\n  \"recent_summary\": \"12.12晚两人在旅舍定下明早赴古城行程。\",\n  \"not_same_world_count\": 0,\n  \"family_planning_status\": \"undiscussed\",\n  \"custom_meta\": {\n    \"preserved_tag\": \"keep-me-intact\",\n    \"revision_note\": 42\n  }\n}",
+        "cast_memory.json": "{\n  \"state_version\": 26,\n  \"merged_pending_ids\": [\n    \"pend_001\"\n  ],\n  \"actors\": {\n    \"actor_song\": {\n      \"name\": \"宋晚\",\n      \"model\": \"gemini-4-hydrogen-low\",\n      \"profile\": \"角色智能体/宋晚.md\",\n      \"knows_heroine\": true,\n      \"known_facts\": [\n        \"与男主为多年旧识，知晓两人已正式确立关系。\"\n      ],\n      \"impression_of_player\": \"做事利落可靠的老友。\",\n      \"last_interaction\": \"12.07谈完公事后约定返程聚餐。\",\n      \"custom_actor_note\": \"keep-actor-unknown\"\n    },\n    \"actor_xu\": {\n      \"name\": \"许晴\",\n      \"model\": \"gemini-4-hydrogen-low\",\n      \"profile\": \"角色智能体/许晴.md\",\n      \"knows_player\": false,\n      \"known_facts\": [\n        \"常去旧书店画草图，是女主最熟的同龄朋友。\"\n      ],\n      \"impression_of_player\": \"尚未正式见过面。\",\n      \"last_interaction\": \"12.12点赞朋友圈并催返程请客。\"\n    }\n  }\n}"
+      },
+      "coveredTurns": [
+        {
+          "id": "m_001",
+          "role": "user",
+          "text": "早安，行李我都搬上车了，喝完热粥就出发去古城。"
+        },
+        {
+          "id": "m_002",
+          "role": "assistant",
+          "text": "> *林知微系好围巾走到玄关，顺手把保温杯塞进他外套口袋。*\n**\"走吧，路上顺道给许晴拍张古城清晨的巷口。\"**"
+        }
+      ],
+      "rawModelOutput": "{\"schemaVersion\":1,\"opId\":\"op_del_001\",\"baseRev\":\"sha256:69cb0e616340d5c2b6b6b0d137f022dee3edcc7586782f226b50f14127214e9e\",\"finishReason\":\"stop\",\"storyDate\":\"周五 12.13 08:30\",\"recordPatch\":{\"stopPoint\":\"停点\",\"historyEntry\":\"条目\"},\"opsCount\":1,\"ops\":[{\"target\":\"state\",\"op\":\"delete\",\"field\":\"unlocked_facts\",\"index\":0}]}",
+      "expect": {
+        "ok": false,
+        "errorCode": "DISALLOWED_OP_OR_FIELD"
+      }
+    },
+    {
+      "id": "reject_immutable_stage_rules_mutation",
+      "description": "模型企图篡改只读 stage_rules 或 state_version，必须拒绝 DISALLOWED_OP_OR_FIELD",
+      "bookId": "bk_1111222233334444",
+      "archetype": "rich_tri_v2",
+      "playerName": "顾言",
+      "heroineName": "林知微",
+      "maxRecordBytes": 12000,
+      "files": {
+        "record.md": "# 青屿旧书店·林知微｜存档v26\n状态版本：v26。虚构日历：Day1=周四11.14；当前周四12.12 20:15，累计守界来访13次；不读系统时间。\n\n## 1 停点\n周四12.12 20:15，山谷旅舍客厅沙发。日间两人完成雪山观景与晚餐，饭后约好明早启程去古城。承接此处，勿重演。\n\n## 2 关系与知情\nStage 4 · 慎重交心期。零踩雷，直呼彼此姓名，已加微，无冷却，「不是一路人」计数0。\n\n## 3 有效安排\n1. 12.13明早退房赴古城；\n2. 返程后约朋友小聚。\n\n## 4 历史\n- 11.14–12.05：旧书店初遇并逐步破冰，确认关系进入Stage 4。\n- 12.12周四：雪山观景后在旅舍共进晚餐并约定次日行程。\n\n## 5 末条（勿重演）\n顾言原文：\n明天早点出发，路上不赶。\n林知微末轮原文切片（周四12.12 20:15停点）：\n> *她合上笔记本，顺手把热茶往桌沿推近了一寸。*\n**\"好，行李我睡前顺手收齐。\"**",
+        "state.json": "{\n  \"state_version\": 26,\n  \"story_date\": \"周四 12.12 20:15\",\n  \"stage\": 4,\n  \"stage_label\": \"Stage 4 · 慎重交心期\",\n  \"cooldown_active\": false,\n  \"cooldown_reason\": \"\",\n  \"cooldown_since_date\": \"\",\n  \"cooldown_reset_date\": \"\",\n  \"cooldown_clean_visits\": 0,\n  \"cooldown_retracted\": false,\n  \"wechat_added\": true,\n  \"triggered_traps\": [],\n  \"unlocked_facts\": [\n    \"11.14在旧书店初遇，互相记住口味与作息。\",\n    \"12.12在山谷旅舍共进晚餐并约定次日启程赴古城。\"\n  ],\n  \"stage_rules\": {\n    \"0\": \"初见生客期：保持礼貌距离。\",\n    \"4\": \"慎重交心期：真诚坦率，仍守既有底线。\",\n    \"5\": \"融圈磨合期：现实磨合与长辈见面。\"\n  },\n  \"recent_summary\": \"12.12晚两人在旅舍定下明早赴古城行程。\",\n  \"not_same_world_count\": 0,\n  \"family_planning_status\": \"undiscussed\",\n  \"custom_meta\": {\n    \"preserved_tag\": \"keep-me-intact\",\n    \"revision_note\": 42\n  }\n}",
+        "cast_memory.json": "{\n  \"state_version\": 26,\n  \"merged_pending_ids\": [\n    \"pend_001\"\n  ],\n  \"actors\": {\n    \"actor_song\": {\n      \"name\": \"宋晚\",\n      \"model\": \"gemini-4-hydrogen-low\",\n      \"profile\": \"角色智能体/宋晚.md\",\n      \"knows_heroine\": true,\n      \"known_facts\": [\n        \"与男主为多年旧识，知晓两人已正式确立关系。\"\n      ],\n      \"impression_of_player\": \"做事利落可靠的老友。\",\n      \"last_interaction\": \"12.07谈完公事后约定返程聚餐。\",\n      \"custom_actor_note\": \"keep-actor-unknown\"\n    },\n    \"actor_xu\": {\n      \"name\": \"许晴\",\n      \"model\": \"gemini-4-hydrogen-low\",\n      \"profile\": \"角色智能体/许晴.md\",\n      \"knows_player\": false,\n      \"known_facts\": [\n        \"常去旧书店画草图，是女主最熟的同龄朋友。\"\n      ],\n      \"impression_of_player\": \"尚未正式见过面。\",\n      \"last_interaction\": \"12.12点赞朋友圈并催返程请客。\"\n    }\n  }\n}"
+      },
+      "coveredTurns": [
+        {
+          "id": "m_001",
+          "role": "user",
+          "text": "早安，行李我都搬上车了，喝完热粥就出发去古城。"
+        },
+        {
+          "id": "m_002",
+          "role": "assistant",
+          "text": "> *林知微系好围巾走到玄关，顺手把保温杯塞进他外套口袋。*\n**\"走吧，路上顺道给许晴拍张古城清晨的巷口。\"**"
+        }
+      ],
+      "rawModelOutput": "{\"schemaVersion\":1,\"opId\":\"op_immut_001\",\"baseRev\":\"sha256:69cb0e616340d5c2b6b6b0d137f022dee3edcc7586782f226b50f14127214e9e\",\"finishReason\":\"stop\",\"storyDate\":\"周五 12.13 08:30\",\"recordPatch\":{\"stopPoint\":\"停点\",\"historyEntry\":\"条目\"},\"opsCount\":1,\"ops\":[{\"target\":\"state\",\"op\":\"set\",\"field\":\"stage_rules\",\"oldValue\":{},\"value\":{}}]}",
+      "expect": {
+        "ok": false,
+        "errorCode": "DISALLOWED_OP_OR_FIELD"
+      }
+    },
+    {
+      "id": "reject_old_value_mismatch",
+      "description": "set 操作的 oldValue 与当前真实状态不符，必须拒绝 OLD_VALUE_MISMATCH",
+      "bookId": "bk_1111222233334444",
+      "archetype": "rich_tri_v2",
+      "playerName": "顾言",
+      "heroineName": "林知微",
+      "maxRecordBytes": 12000,
+      "files": {
+        "record.md": "# 青屿旧书店·林知微｜存档v26\n状态版本：v26。虚构日历：Day1=周四11.14；当前周四12.12 20:15，累计守界来访13次；不读系统时间。\n\n## 1 停点\n周四12.12 20:15，山谷旅舍客厅沙发。日间两人完成雪山观景与晚餐，饭后约好明早启程去古城。承接此处，勿重演。\n\n## 2 关系与知情\nStage 4 · 慎重交心期。零踩雷，直呼彼此姓名，已加微，无冷却，「不是一路人」计数0。\n\n## 3 有效安排\n1. 12.13明早退房赴古城；\n2. 返程后约朋友小聚。\n\n## 4 历史\n- 11.14–12.05：旧书店初遇并逐步破冰，确认关系进入Stage 4。\n- 12.12周四：雪山观景后在旅舍共进晚餐并约定次日行程。\n\n## 5 末条（勿重演）\n顾言原文：\n明天早点出发，路上不赶。\n林知微末轮原文切片（周四12.12 20:15停点）：\n> *她合上笔记本，顺手把热茶往桌沿推近了一寸。*\n**\"好，行李我睡前顺手收齐。\"**",
+        "state.json": "{\n  \"state_version\": 26,\n  \"story_date\": \"周四 12.12 20:15\",\n  \"stage\": 4,\n  \"stage_label\": \"Stage 4 · 慎重交心期\",\n  \"cooldown_active\": false,\n  \"cooldown_reason\": \"\",\n  \"cooldown_since_date\": \"\",\n  \"cooldown_reset_date\": \"\",\n  \"cooldown_clean_visits\": 0,\n  \"cooldown_retracted\": false,\n  \"wechat_added\": true,\n  \"triggered_traps\": [],\n  \"unlocked_facts\": [\n    \"11.14在旧书店初遇，互相记住口味与作息。\",\n    \"12.12在山谷旅舍共进晚餐并约定次日启程赴古城。\"\n  ],\n  \"stage_rules\": {\n    \"0\": \"初见生客期：保持礼貌距离。\",\n    \"4\": \"慎重交心期：真诚坦率，仍守既有底线。\",\n    \"5\": \"融圈磨合期：现实磨合与长辈见面。\"\n  },\n  \"recent_summary\": \"12.12晚两人在旅舍定下明早赴古城行程。\",\n  \"not_same_world_count\": 0,\n  \"family_planning_status\": \"undiscussed\",\n  \"custom_meta\": {\n    \"preserved_tag\": \"keep-me-intact\",\n    \"revision_note\": 42\n  }\n}",
+        "cast_memory.json": "{\n  \"state_version\": 26,\n  \"merged_pending_ids\": [\n    \"pend_001\"\n  ],\n  \"actors\": {\n    \"actor_song\": {\n      \"name\": \"宋晚\",\n      \"model\": \"gemini-4-hydrogen-low\",\n      \"profile\": \"角色智能体/宋晚.md\",\n      \"knows_heroine\": true,\n      \"known_facts\": [\n        \"与男主为多年旧识，知晓两人已正式确立关系。\"\n      ],\n      \"impression_of_player\": \"做事利落可靠的老友。\",\n      \"last_interaction\": \"12.07谈完公事后约定返程聚餐。\",\n      \"custom_actor_note\": \"keep-actor-unknown\"\n    },\n    \"actor_xu\": {\n      \"name\": \"许晴\",\n      \"model\": \"gemini-4-hydrogen-low\",\n      \"profile\": \"角色智能体/许晴.md\",\n      \"knows_player\": false,\n      \"known_facts\": [\n        \"常去旧书店画草图，是女主最熟的同龄朋友。\"\n      ],\n      \"impression_of_player\": \"尚未正式见过面。\",\n      \"last_interaction\": \"12.12点赞朋友圈并催返程请客。\"\n    }\n  }\n}"
+      },
+      "coveredTurns": [
+        {
+          "id": "m_001",
+          "role": "user",
+          "text": "早安，行李我都搬上车了，喝完热粥就出发去古城。"
+        },
+        {
+          "id": "m_002",
+          "role": "assistant",
+          "text": "> *林知微系好围巾走到玄关，顺手把保温杯塞进他外套口袋。*\n**\"走吧，路上顺道给许晴拍张古城清晨的巷口。\"**"
+        }
+      ],
+      "rawModelOutput": "{\"schemaVersion\":1,\"opId\":\"op_old_001\",\"baseRev\":\"sha256:69cb0e616340d5c2b6b6b0d137f022dee3edcc7586782f226b50f14127214e9e\",\"finishReason\":\"stop\",\"storyDate\":\"周五 12.13 08:30\",\"recordPatch\":{\"stopPoint\":\"停点\",\"historyEntry\":\"条目\"},\"opsCount\":1,\"ops\":[{\"target\":\"state\",\"op\":\"set\",\"field\":\"story_date\",\"oldValue\":\"错误旧日期\",\"value\":\"周五 12.13 08:30\"}]}",
+      "expect": {
+        "ok": false,
+        "errorCode": "OLD_VALUE_MISMATCH"
+      }
+    },
+    {
+      "id": "reject_stage_jump",
+      "description": "stage 跨级跳跃 4 -> 6，必须拒绝 INVALID_STATE_TRANSITION",
+      "bookId": "bk_1111222233334444",
+      "archetype": "rich_tri_v2",
+      "playerName": "顾言",
+      "heroineName": "林知微",
+      "maxRecordBytes": 12000,
+      "files": {
+        "record.md": "# 青屿旧书店·林知微｜存档v26\n状态版本：v26。虚构日历：Day1=周四11.14；当前周四12.12 20:15，累计守界来访13次；不读系统时间。\n\n## 1 停点\n周四12.12 20:15，山谷旅舍客厅沙发。日间两人完成雪山观景与晚餐，饭后约好明早启程去古城。承接此处，勿重演。\n\n## 2 关系与知情\nStage 4 · 慎重交心期。零踩雷，直呼彼此姓名，已加微，无冷却，「不是一路人」计数0。\n\n## 3 有效安排\n1. 12.13明早退房赴古城；\n2. 返程后约朋友小聚。\n\n## 4 历史\n- 11.14–12.05：旧书店初遇并逐步破冰，确认关系进入Stage 4。\n- 12.12周四：雪山观景后在旅舍共进晚餐并约定次日行程。\n\n## 5 末条（勿重演）\n顾言原文：\n明天早点出发，路上不赶。\n林知微末轮原文切片（周四12.12 20:15停点）：\n> *她合上笔记本，顺手把热茶往桌沿推近了一寸。*\n**\"好，行李我睡前顺手收齐。\"**",
+        "state.json": "{\n  \"state_version\": 26,\n  \"story_date\": \"周四 12.12 20:15\",\n  \"stage\": 4,\n  \"stage_label\": \"Stage 4 · 慎重交心期\",\n  \"cooldown_active\": false,\n  \"cooldown_reason\": \"\",\n  \"cooldown_since_date\": \"\",\n  \"cooldown_reset_date\": \"\",\n  \"cooldown_clean_visits\": 0,\n  \"cooldown_retracted\": false,\n  \"wechat_added\": true,\n  \"triggered_traps\": [],\n  \"unlocked_facts\": [\n    \"11.14在旧书店初遇，互相记住口味与作息。\",\n    \"12.12在山谷旅舍共进晚餐并约定次日启程赴古城。\"\n  ],\n  \"stage_rules\": {\n    \"0\": \"初见生客期：保持礼貌距离。\",\n    \"4\": \"慎重交心期：真诚坦率，仍守既有底线。\",\n    \"5\": \"融圈磨合期：现实磨合与长辈见面。\"\n  },\n  \"recent_summary\": \"12.12晚两人在旅舍定下明早赴古城行程。\",\n  \"not_same_world_count\": 0,\n  \"family_planning_status\": \"undiscussed\",\n  \"custom_meta\": {\n    \"preserved_tag\": \"keep-me-intact\",\n    \"revision_note\": 42\n  }\n}",
+        "cast_memory.json": "{\n  \"state_version\": 26,\n  \"merged_pending_ids\": [\n    \"pend_001\"\n  ],\n  \"actors\": {\n    \"actor_song\": {\n      \"name\": \"宋晚\",\n      \"model\": \"gemini-4-hydrogen-low\",\n      \"profile\": \"角色智能体/宋晚.md\",\n      \"knows_heroine\": true,\n      \"known_facts\": [\n        \"与男主为多年旧识，知晓两人已正式确立关系。\"\n      ],\n      \"impression_of_player\": \"做事利落可靠的老友。\",\n      \"last_interaction\": \"12.07谈完公事后约定返程聚餐。\",\n      \"custom_actor_note\": \"keep-actor-unknown\"\n    },\n    \"actor_xu\": {\n      \"name\": \"许晴\",\n      \"model\": \"gemini-4-hydrogen-low\",\n      \"profile\": \"角色智能体/许晴.md\",\n      \"knows_player\": false,\n      \"known_facts\": [\n        \"常去旧书店画草图，是女主最熟的同龄朋友。\"\n      ],\n      \"impression_of_player\": \"尚未正式见过面。\",\n      \"last_interaction\": \"12.12点赞朋友圈并催返程请客。\"\n    }\n  }\n}"
+      },
+      "coveredTurns": [
+        {
+          "id": "m_001",
+          "role": "user",
+          "text": "早安，行李我都搬上车了，喝完热粥就出发去古城。"
+        },
+        {
+          "id": "m_002",
+          "role": "assistant",
+          "text": "> *林知微系好围巾走到玄关，顺手把保温杯塞进他外套口袋。*\n**\"走吧，路上顺道给许晴拍张古城清晨的巷口。\"**"
+        }
+      ],
+      "rawModelOutput": "{\"schemaVersion\":1,\"opId\":\"op_jump_001\",\"baseRev\":\"sha256:69cb0e616340d5c2b6b6b0d137f022dee3edcc7586782f226b50f14127214e9e\",\"finishReason\":\"stop\",\"storyDate\":\"周五 12.13 08:30\",\"recordPatch\":{\"stopPoint\":\"停点\",\"historyEntry\":\"条目\"},\"opsCount\":1,\"ops\":[{\"target\":\"state\",\"op\":\"set\",\"field\":\"stage\",\"oldValue\":4,\"value\":6}]}",
+      "expect": {
+        "ok": false,
+        "errorCode": "INVALID_STATE_TRANSITION"
+      }
+    },
+    {
+      "id": "reject_unknown_source_msg_id",
+      "description": "append 携带不存在的 sourceMsgId（防模型编造来源），必须拒绝 INVALID_SOURCE_MSG_ID",
+      "bookId": "bk_1111222233334444",
+      "archetype": "rich_tri_v2",
+      "playerName": "顾言",
+      "heroineName": "林知微",
+      "maxRecordBytes": 12000,
+      "files": {
+        "record.md": "# 青屿旧书店·林知微｜存档v26\n状态版本：v26。虚构日历：Day1=周四11.14；当前周四12.12 20:15，累计守界来访13次；不读系统时间。\n\n## 1 停点\n周四12.12 20:15，山谷旅舍客厅沙发。日间两人完成雪山观景与晚餐，饭后约好明早启程去古城。承接此处，勿重演。\n\n## 2 关系与知情\nStage 4 · 慎重交心期。零踩雷，直呼彼此姓名，已加微，无冷却，「不是一路人」计数0。\n\n## 3 有效安排\n1. 12.13明早退房赴古城；\n2. 返程后约朋友小聚。\n\n## 4 历史\n- 11.14–12.05：旧书店初遇并逐步破冰，确认关系进入Stage 4。\n- 12.12周四：雪山观景后在旅舍共进晚餐并约定次日行程。\n\n## 5 末条（勿重演）\n顾言原文：\n明天早点出发，路上不赶。\n林知微末轮原文切片（周四12.12 20:15停点）：\n> *她合上笔记本，顺手把热茶往桌沿推近了一寸。*\n**\"好，行李我睡前顺手收齐。\"**",
+        "state.json": "{\n  \"state_version\": 26,\n  \"story_date\": \"周四 12.12 20:15\",\n  \"stage\": 4,\n  \"stage_label\": \"Stage 4 · 慎重交心期\",\n  \"cooldown_active\": false,\n  \"cooldown_reason\": \"\",\n  \"cooldown_since_date\": \"\",\n  \"cooldown_reset_date\": \"\",\n  \"cooldown_clean_visits\": 0,\n  \"cooldown_retracted\": false,\n  \"wechat_added\": true,\n  \"triggered_traps\": [],\n  \"unlocked_facts\": [\n    \"11.14在旧书店初遇，互相记住口味与作息。\",\n    \"12.12在山谷旅舍共进晚餐并约定次日启程赴古城。\"\n  ],\n  \"stage_rules\": {\n    \"0\": \"初见生客期：保持礼貌距离。\",\n    \"4\": \"慎重交心期：真诚坦率，仍守既有底线。\",\n    \"5\": \"融圈磨合期：现实磨合与长辈见面。\"\n  },\n  \"recent_summary\": \"12.12晚两人在旅舍定下明早赴古城行程。\",\n  \"not_same_world_count\": 0,\n  \"family_planning_status\": \"undiscussed\",\n  \"custom_meta\": {\n    \"preserved_tag\": \"keep-me-intact\",\n    \"revision_note\": 42\n  }\n}",
+        "cast_memory.json": "{\n  \"state_version\": 26,\n  \"merged_pending_ids\": [\n    \"pend_001\"\n  ],\n  \"actors\": {\n    \"actor_song\": {\n      \"name\": \"宋晚\",\n      \"model\": \"gemini-4-hydrogen-low\",\n      \"profile\": \"角色智能体/宋晚.md\",\n      \"knows_heroine\": true,\n      \"known_facts\": [\n        \"与男主为多年旧识，知晓两人已正式确立关系。\"\n      ],\n      \"impression_of_player\": \"做事利落可靠的老友。\",\n      \"last_interaction\": \"12.07谈完公事后约定返程聚餐。\",\n      \"custom_actor_note\": \"keep-actor-unknown\"\n    },\n    \"actor_xu\": {\n      \"name\": \"许晴\",\n      \"model\": \"gemini-4-hydrogen-low\",\n      \"profile\": \"角色智能体/许晴.md\",\n      \"knows_player\": false,\n      \"known_facts\": [\n        \"常去旧书店画草图，是女主最熟的同龄朋友。\"\n      ],\n      \"impression_of_player\": \"尚未正式见过面。\",\n      \"last_interaction\": \"12.12点赞朋友圈并催返程请客。\"\n    }\n  }\n}"
+      },
+      "coveredTurns": [
+        {
+          "id": "m_001",
+          "role": "user",
+          "text": "早安，行李我都搬上车了，喝完热粥就出发去古城。"
+        },
+        {
+          "id": "m_002",
+          "role": "assistant",
+          "text": "> *林知微系好围巾走到玄关，顺手把保温杯塞进他外套口袋。*\n**\"走吧，路上顺道给许晴拍张古城清晨的巷口。\"**"
+        }
+      ],
+      "rawModelOutput": "{\"schemaVersion\":1,\"opId\":\"op_src_001\",\"baseRev\":\"sha256:69cb0e616340d5c2b6b6b0d137f022dee3edcc7586782f226b50f14127214e9e\",\"finishReason\":\"stop\",\"storyDate\":\"周五 12.13 08:30\",\"recordPatch\":{\"stopPoint\":\"停点\",\"historyEntry\":\"条目\"},\"opsCount\":1,\"ops\":[{\"target\":\"state\",\"op\":\"append\",\"field\":\"unlocked_facts\",\"value\":\"编造事实\",\"sourceMsgId\":\"m_hallucinated\"}]}",
+      "expect": {
+        "ok": false,
+        "errorCode": "INVALID_SOURCE_MSG_ID"
+      }
+    },
+    {
+      "id": "reject_budget_exceeded",
+      "description": "合成后 剧情记录.md 超过 UTF-8 预算上限，必须拒绝 RECORD_BUDGET_EXCEEDED 且绝不截断",
+      "bookId": "bk_1111222233334444",
+      "archetype": "rich_tri_v2",
+      "playerName": "顾言",
+      "heroineName": "林知微",
+      "maxRecordBytes": 1800,
+      "files": {
+        "record.md": "# 青屿旧书店·林知微｜存档v26\n状态版本：v26。虚构日历：Day1=周四11.14；当前周四12.12 20:15，累计守界来访13次；不读系统时间。\n\n## 1 停点\n周四12.12 20:15，山谷旅舍客厅沙发。日间两人完成雪山观景与晚餐，饭后约好明早启程去古城。承接此处，勿重演。\n\n## 2 关系与知情\nStage 4 · 慎重交心期。零踩雷，直呼彼此姓名，已加微，无冷却，「不是一路人」计数0。\n\n## 3 有效安排\n1. 12.13明早退房赴古城；\n2. 返程后约朋友小聚。\n\n## 4 历史\n- 11.14–12.05：旧书店初遇并逐步破冰，确认关系进入Stage 4。\n- 12.12周四：雪山观景后在旅舍共进晚餐并约定次日行程。\n\n## 5 末条（勿重演）\n顾言原文：\n明天早点出发，路上不赶。\n林知微末轮原文切片（周四12.12 20:15停点）：\n> *她合上笔记本，顺手把热茶往桌沿推近了一寸。*\n**\"好，行李我睡前顺手收齐。\"**",
+        "state.json": "{\n  \"state_version\": 26,\n  \"story_date\": \"周四 12.12 20:15\",\n  \"stage\": 4,\n  \"stage_label\": \"Stage 4 · 慎重交心期\",\n  \"cooldown_active\": false,\n  \"cooldown_reason\": \"\",\n  \"cooldown_since_date\": \"\",\n  \"cooldown_reset_date\": \"\",\n  \"cooldown_clean_visits\": 0,\n  \"cooldown_retracted\": false,\n  \"wechat_added\": true,\n  \"triggered_traps\": [],\n  \"unlocked_facts\": [\n    \"11.14在旧书店初遇，互相记住口味与作息。\",\n    \"12.12在山谷旅舍共进晚餐并约定次日启程赴古城。\"\n  ],\n  \"stage_rules\": {\n    \"0\": \"初见生客期：保持礼貌距离。\",\n    \"4\": \"慎重交心期：真诚坦率，仍守既有底线。\",\n    \"5\": \"融圈磨合期：现实磨合与长辈见面。\"\n  },\n  \"recent_summary\": \"12.12晚两人在旅舍定下明早赴古城行程。\",\n  \"not_same_world_count\": 0,\n  \"family_planning_status\": \"undiscussed\",\n  \"custom_meta\": {\n    \"preserved_tag\": \"keep-me-intact\",\n    \"revision_note\": 42\n  }\n}",
+        "cast_memory.json": "{\n  \"state_version\": 26,\n  \"merged_pending_ids\": [\n    \"pend_001\"\n  ],\n  \"actors\": {\n    \"actor_song\": {\n      \"name\": \"宋晚\",\n      \"model\": \"gemini-4-hydrogen-low\",\n      \"profile\": \"角色智能体/宋晚.md\",\n      \"knows_heroine\": true,\n      \"known_facts\": [\n        \"与男主为多年旧识，知晓两人已正式确立关系。\"\n      ],\n      \"impression_of_player\": \"做事利落可靠的老友。\",\n      \"last_interaction\": \"12.07谈完公事后约定返程聚餐。\",\n      \"custom_actor_note\": \"keep-actor-unknown\"\n    },\n    \"actor_xu\": {\n      \"name\": \"许晴\",\n      \"model\": \"gemini-4-hydrogen-low\",\n      \"profile\": \"角色智能体/许晴.md\",\n      \"knows_player\": false,\n      \"known_facts\": [\n        \"常去旧书店画草图，是女主最熟的同龄朋友。\"\n      ],\n      \"impression_of_player\": \"尚未正式见过面。\",\n      \"last_interaction\": \"12.12点赞朋友圈并催返程请客。\"\n    }\n  }\n}"
+      },
+      "coveredTurns": [
+        {
+          "id": "m_001",
+          "role": "user",
+          "text": "早安，行李我都搬上车了，喝完热粥就出发去古城。"
+        },
+        {
+          "id": "m_002",
+          "role": "assistant",
+          "text": "> *林知微系好围巾走到玄关，顺手把保温杯塞进他外套口袋。*\n**\"走吧，路上顺道给许晴拍张古城清晨的巷口。\"**"
+        }
+      ],
+      "rawModelOutput": "{\"schemaVersion\":1,\"opId\":\"op_budget_001\",\"baseRev\":\"sha256:69cb0e616340d5c2b6b6b0d137f022dee3edcc7586782f226b50f14127214e9e\",\"finishReason\":\"stop\",\"storyDate\":\"周五 12.13 08:30\",\"recordPatch\":{\"stopPoint\":\"停点\",\"historyEntry\":\"这是一段会让总长度明显超出测试预算上限的新历史条目。这是一段会让总长度明显超出测试预算上限的新历史条目。这是一段会让总长度明显超出测试预算上限的新历史条目。这是一段会让总长度明显超出测试预算上限的新历史条目。这是一段会让总长度明显超出测试预算上限的新历史条目。这是一段会让总长度明显超出测试预算上限的新历史条目。这是一段会让总长度明显超出测试预算上限的新历史条目。这是一段会让总长度明显超出测试预算上限的新历史条目。这是一段会让总长度明显超出测试预算上限的新历史条目。这是一段会让总长度明显超出测试预算上限的新历史条目。这是一段会让总长度明显超出测试预算上限的新历史条目。这是一段会让总长度明显超出测试预算上限的新历史条目。这是一段会让总长度明显超出测试预算上限的新历史条目。这是一段会让总长度明显超出测试预算上限的新历史条目。这是一段会让总长度明显超出测试预算上限的新历史条目。这是一段会让总长度明显超出测试预算上限的新历史条目。这是一段会让总长度明显超出测试预算上限的新历史条目。这是一段会让总长度明显超出测试预算上限的新历史条目。这是一段会让总长度明显超出测试预算上限的新历史条目。这是一段会让总长度明显超出测试预算上限的新历史条目。\"},\"opsCount\":0,\"ops\":[]}",
+      "expect": {
+        "ok": false,
+        "errorCode": "RECORD_BUDGET_EXCEEDED"
+      }
+    },
+    {
+      "id": "reject_base_rev_mismatch",
+      "description": "baseRev 与当前存档内容哈希不匹配（代表并发修改/外部手改），必须拒绝 BASE_REV_MISMATCH",
+      "bookId": "bk_1111222233334444",
+      "archetype": "rich_tri_v2",
+      "playerName": "顾言",
+      "heroineName": "林知微",
+      "maxRecordBytes": 12000,
+      "files": {
+        "record.md": "# 青屿旧书店·林知微｜存档v26\n状态版本：v26。虚构日历：Day1=周四11.14；当前周四12.12 20:15，累计守界来访13次；不读系统时间。\n\n## 1 停点\n周四12.12 20:15，山谷旅舍客厅沙发。日间两人完成雪山观景与晚餐，饭后约好明早启程去古城。承接此处，勿重演。\n\n## 2 关系与知情\nStage 4 · 慎重交心期。零踩雷，直呼彼此姓名，已加微，无冷却，「不是一路人」计数0。\n\n## 3 有效安排\n1. 12.13明早退房赴古城；\n2. 返程后约朋友小聚。\n\n## 4 历史\n- 11.14–12.05：旧书店初遇并逐步破冰，确认关系进入Stage 4。\n- 12.12周四：雪山观景后在旅舍共进晚餐并约定次日行程。\n\n## 5 末条（勿重演）\n顾言原文：\n明天早点出发，路上不赶。\n林知微末轮原文切片（周四12.12 20:15停点）：\n> *她合上笔记本，顺手把热茶往桌沿推近了一寸。*\n**\"好，行李我睡前顺手收齐。\"**",
+        "state.json": "{\n  \"state_version\": 26,\n  \"story_date\": \"周四 12.12 20:15\",\n  \"stage\": 4,\n  \"stage_label\": \"Stage 4 · 慎重交心期\",\n  \"cooldown_active\": false,\n  \"cooldown_reason\": \"\",\n  \"cooldown_since_date\": \"\",\n  \"cooldown_reset_date\": \"\",\n  \"cooldown_clean_visits\": 0,\n  \"cooldown_retracted\": false,\n  \"wechat_added\": true,\n  \"triggered_traps\": [],\n  \"unlocked_facts\": [\n    \"11.14在旧书店初遇，互相记住口味与作息。\",\n    \"12.12在山谷旅舍共进晚餐并约定次日启程赴古城。\"\n  ],\n  \"stage_rules\": {\n    \"0\": \"初见生客期：保持礼貌距离。\",\n    \"4\": \"慎重交心期：真诚坦率，仍守既有底线。\",\n    \"5\": \"融圈磨合期：现实磨合与长辈见面。\"\n  },\n  \"recent_summary\": \"12.12晚两人在旅舍定下明早赴古城行程。\",\n  \"not_same_world_count\": 0,\n  \"family_planning_status\": \"undiscussed\",\n  \"custom_meta\": {\n    \"preserved_tag\": \"keep-me-intact\",\n    \"revision_note\": 42\n  }\n}",
+        "cast_memory.json": "{\n  \"state_version\": 26,\n  \"merged_pending_ids\": [\n    \"pend_001\"\n  ],\n  \"actors\": {\n    \"actor_song\": {\n      \"name\": \"宋晚\",\n      \"model\": \"gemini-4-hydrogen-low\",\n      \"profile\": \"角色智能体/宋晚.md\",\n      \"knows_heroine\": true,\n      \"known_facts\": [\n        \"与男主为多年旧识，知晓两人已正式确立关系。\"\n      ],\n      \"impression_of_player\": \"做事利落可靠的老友。\",\n      \"last_interaction\": \"12.07谈完公事后约定返程聚餐。\",\n      \"custom_actor_note\": \"keep-actor-unknown\"\n    },\n    \"actor_xu\": {\n      \"name\": \"许晴\",\n      \"model\": \"gemini-4-hydrogen-low\",\n      \"profile\": \"角色智能体/许晴.md\",\n      \"knows_player\": false,\n      \"known_facts\": [\n        \"常去旧书店画草图，是女主最熟的同龄朋友。\"\n      ],\n      \"impression_of_player\": \"尚未正式见过面。\",\n      \"last_interaction\": \"12.12点赞朋友圈并催返程请客。\"\n    }\n  }\n}"
+      },
+      "coveredTurns": [
+        {
+          "id": "m_001",
+          "role": "user",
+          "text": "早安，行李我都搬上车了，喝完热粥就出发去古城。"
+        },
+        {
+          "id": "m_002",
+          "role": "assistant",
+          "text": "> *林知微系好围巾走到玄关，顺手把保温杯塞进他外套口袋。*\n**\"走吧，路上顺道给许晴拍张古城清晨的巷口。\"**"
+        }
+      ],
+      "rawModelOutput": "{\"schemaVersion\":1,\"opId\":\"op_rev_001\",\"baseRev\":\"sha256:0000000000000000000000000000000000000000000000000000000000000000\",\"finishReason\":\"stop\",\"storyDate\":\"周五 12.13 08:30\",\"recordPatch\":{\"stopPoint\":\"停点\",\"historyEntry\":\"条目\"},\"opsCount\":0,\"ops\":[]}",
+      "expect": {
+        "ok": false,
+        "errorCode": "BASE_REV_MISMATCH"
+      }
+    },
+    {
+      "id": "reject_malformed_json",
+      "description": "模型返回半截畸形 JSON，必须拒绝 MALFORMED_ENVELOPE",
+      "bookId": "bk_1111222233334444",
+      "archetype": "rich_tri_v2",
+      "playerName": "顾言",
+      "heroineName": "林知微",
+      "maxRecordBytes": 12000,
+      "files": {
+        "record.md": "# 青屿旧书店·林知微｜存档v26\n状态版本：v26。虚构日历：Day1=周四11.14；当前周四12.12 20:15，累计守界来访13次；不读系统时间。\n\n## 1 停点\n周四12.12 20:15，山谷旅舍客厅沙发。日间两人完成雪山观景与晚餐，饭后约好明早启程去古城。承接此处，勿重演。\n\n## 2 关系与知情\nStage 4 · 慎重交心期。零踩雷，直呼彼此姓名，已加微，无冷却，「不是一路人」计数0。\n\n## 3 有效安排\n1. 12.13明早退房赴古城；\n2. 返程后约朋友小聚。\n\n## 4 历史\n- 11.14–12.05：旧书店初遇并逐步破冰，确认关系进入Stage 4。\n- 12.12周四：雪山观景后在旅舍共进晚餐并约定次日行程。\n\n## 5 末条（勿重演）\n顾言原文：\n明天早点出发，路上不赶。\n林知微末轮原文切片（周四12.12 20:15停点）：\n> *她合上笔记本，顺手把热茶往桌沿推近了一寸。*\n**\"好，行李我睡前顺手收齐。\"**",
+        "state.json": "{\n  \"state_version\": 26,\n  \"story_date\": \"周四 12.12 20:15\",\n  \"stage\": 4,\n  \"stage_label\": \"Stage 4 · 慎重交心期\",\n  \"cooldown_active\": false,\n  \"cooldown_reason\": \"\",\n  \"cooldown_since_date\": \"\",\n  \"cooldown_reset_date\": \"\",\n  \"cooldown_clean_visits\": 0,\n  \"cooldown_retracted\": false,\n  \"wechat_added\": true,\n  \"triggered_traps\": [],\n  \"unlocked_facts\": [\n    \"11.14在旧书店初遇，互相记住口味与作息。\",\n    \"12.12在山谷旅舍共进晚餐并约定次日启程赴古城。\"\n  ],\n  \"stage_rules\": {\n    \"0\": \"初见生客期：保持礼貌距离。\",\n    \"4\": \"慎重交心期：真诚坦率，仍守既有底线。\",\n    \"5\": \"融圈磨合期：现实磨合与长辈见面。\"\n  },\n  \"recent_summary\": \"12.12晚两人在旅舍定下明早赴古城行程。\",\n  \"not_same_world_count\": 0,\n  \"family_planning_status\": \"undiscussed\",\n  \"custom_meta\": {\n    \"preserved_tag\": \"keep-me-intact\",\n    \"revision_note\": 42\n  }\n}",
+        "cast_memory.json": "{\n  \"state_version\": 26,\n  \"merged_pending_ids\": [\n    \"pend_001\"\n  ],\n  \"actors\": {\n    \"actor_song\": {\n      \"name\": \"宋晚\",\n      \"model\": \"gemini-4-hydrogen-low\",\n      \"profile\": \"角色智能体/宋晚.md\",\n      \"knows_heroine\": true,\n      \"known_facts\": [\n        \"与男主为多年旧识，知晓两人已正式确立关系。\"\n      ],\n      \"impression_of_player\": \"做事利落可靠的老友。\",\n      \"last_interaction\": \"12.07谈完公事后约定返程聚餐。\",\n      \"custom_actor_note\": \"keep-actor-unknown\"\n    },\n    \"actor_xu\": {\n      \"name\": \"许晴\",\n      \"model\": \"gemini-4-hydrogen-low\",\n      \"profile\": \"角色智能体/许晴.md\",\n      \"knows_player\": false,\n      \"known_facts\": [\n        \"常去旧书店画草图，是女主最熟的同龄朋友。\"\n      ],\n      \"impression_of_player\": \"尚未正式见过面。\",\n      \"last_interaction\": \"12.12点赞朋友圈并催返程请客。\"\n    }\n  }\n}"
+      },
+      "coveredTurns": [
+        {
+          "id": "m_001",
+          "role": "user",
+          "text": "早安，行李我都搬上车了，喝完热粥就出发去古城。"
+        },
+        {
+          "id": "m_002",
+          "role": "assistant",
+          "text": "> *林知微系好围巾走到玄关，顺手把保温杯塞进他外套口袋。*\n**\"走吧，路上顺道给许晴拍张古城清晨的巷口。\"**"
+        }
+      ],
+      "rawModelOutput": "```json\n{\"schemaVersion\": 1, \"opId\": \"op_bad\", \"recordPatch\": { \"stopPoint\": \"未闭合",
+      "expect": {
+        "ok": false,
+        "errorCode": "MALFORMED_ENVELOPE"
+      }
+    }
+  ],
+  "portableRegexCases": [
+    {
+      "pattern": "(?:送你|给你).{0,14}(?:名牌包|奢侈品|钻戒)",
+      "valid": true
+    },
+    {
+      "pattern": "(?:转账|红包).{0,12}(?:一百|一千|一万|生活费)",
+      "valid": true
+    },
+    {
+      "pattern": "^[\\u4e00-\\u9fff]{2,8}$",
+      "valid": true
+    },
+    {
+      "pattern": "(a+)+$",
+      "valid": false,
+      "reason": "nested_quantifier"
+    },
+    {
+      "pattern": "(foo|fo)+",
+      "valid": false,
+      "reason": "alt_quantifier"
+    },
+    {
+      "pattern": ".*.*foo",
+      "valid": false,
+      "reason": "double_wildcard_loop"
+    },
+    {
+      "pattern": "(?<=送你)名牌包",
+      "valid": false,
+      "reason": "lookbehind"
+    },
+    {
+      "pattern": "(?=名牌包)送你",
+      "valid": false,
+      "reason": "lookahead"
+    },
+    {
+      "pattern": "(abc)\\1",
+      "valid": false,
+      "reason": "backref"
+    },
+    {
+      "pattern": "\\p{Han}+",
+      "valid": false,
+      "reason": "unicode_property_non_portable"
+    },
+    {
+      "pattern": "a+b?a+",
+      "valid": false,
+      "reason": "adjacent_quantifier"
+    },
+    {
+      "pattern": "a*b?c?d+",
+      "valid": false,
+      "reason": "adjacent_quantifier"
+    },
+    {
+      "pattern": "a+bc+",
+      "valid": true
+    },
+    {
+      "pattern": "[a\\-z]+",
+      "valid": true
+    },
+    {
+      "pattern": "a\\-z",
+      "valid": false,
+      "reason": "non_portable_escape"
+    },
+    {
+      "pattern": "abc]",
+      "valid": false,
+      "reason": "syntax"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Warm gold theater arch & bookmark sparkle emblem -->
+    <path
+        android:pathData="M34,74 L34,44 C34,33 43,25 54,25 C65,25 74,33 74,44 L74,74"
+        android:strokeWidth="2.8"
+        android:strokeColor="#FFE4A968"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000" />
+    <path
+        android:pathData="M41,74 L41,47 C41,39.5 46.8,34 54,34 C61.2,34 67,39.5 67,47 L67,74"
+        android:strokeWidth="1.6"
+        android:strokeColor="#88E4A968"
+        android:strokeLineCap="round"
+        android:fillColor="#18E4A968" />
+    <!-- Center warm four-point star (sparkle of story) -->
+    <path
+        android:pathData="M54,42 C54.8,49.5 56.5,51.2 64,52 C56.5,52.8 54.8,54.5 54,62 C53.2,54.5 51.5,52.8 44,52 C51.5,51.2 53.2,49.5 54,42 Z"
+        android:fillColor="#FFFFC982" />
+    <!-- Subtle stage floor line -->
+    <path
+        android:pathData="M29,74 L79,74"
+        android:strokeWidth="2.2"
+        android:strokeColor="#AAFFC982"
+        android:strokeLineCap="round" />
+</vector>
