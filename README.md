@@ -1,12 +1,36 @@
-# 指尖剧场（ZhijianTheater）
+<p align="center">
+  <img src="docs/assets/hero-banner.png" alt="指尖剧场 Obsidian Theater" width="100%" />
+</p>
 
-一款专为现代中文互动小说与角色扮演（RP）打造的**纯原生 Android 离线优先阅读与创作客户端**（Kotlin + Jetpack Compose + Material 3 + Room）。
+<h1 align="center">指尖剧场（Obsidian Theater）</h1>
+
+<p align="center">
+  <strong>纯原生 Android 暗黑液态玻璃 AI 互动小说与角色卡阅读器</strong><br />
+  Kotlin · Jetpack Compose · Material 3 · Room 离线金库 · 原生世界书 · 三协议 BYOK · GPL-3.0
+</p>
+
+<p align="center">
+  <a href="https://github.com/weiyewu09-glitch/obsidian-theater/releases"><img src="https://img.shields.io/github/v/release/weiyewu09-glitch/obsidian-theater?style=flat-square&color=F6D89B&label=Release" alt="Release" /></a>
+  <a href="https://github.com/weiyewu09-glitch/obsidian-theater/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/weiyewu09-glitch/obsidian-theater/ci.yml?style=flat-square&label=Android%20CI" alt="Android CI" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPL--3.0-blue?style=flat-square" alt="License: GPL-3.0" /></a>
+  <img src="https://img.shields.io/badge/Android-10%2B%20(API%2029%2B)-30D158?style=flat-square" alt="Android 10+" />
+</p>
 
 无自建后端、无账号体系、无统计追踪；**自带你的 API Key（BYOK）**，在手机本地享受暗黑光学液态玻璃排版、原生世界书引擎、角色卡导入导出、玩家主控人设与剧照工坊。
 
 > **开源说明**：本仓库为「指尖剧场」公开独立版（**空白壳阅读器**），不包含任何内置剧情、人物图片或第三方 API 密钥。导入你自己的角色卡并配置任意兼容接口即可开始体验。
 
 ---
+
+## 界面与核心特性一览
+
+<p align="center">
+  <img src="docs/assets/reader-showcase.png" alt="暗黑液态玻璃阅读器、原生世界书与三协议金库展示" width="100%" />
+</p>
+
+<p align="center">
+  <img src="docs/assets/architecture-privacy.png" alt="纯原生架构与零遥测隐私设计" width="100%" />
+</p>
 
 ## 核心特性
 
