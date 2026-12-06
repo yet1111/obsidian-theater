@@ -10,8 +10,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/weiyewu09-glitch/obsidian-theater/releases"><img src="https://img.shields.io/github/v/release/weiyewu09-glitch/obsidian-theater?style=flat-square&color=F6D89B&label=Release" alt="Release" /></a>
-  <a href="https://github.com/weiyewu09-glitch/obsidian-theater/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/weiyewu09-glitch/obsidian-theater/ci.yml?style=flat-square&label=Android%20CI" alt="Android CI" /></a>
+  <a href="https://github.com/yet1111/obsidian-theater/releases"><img src="https://img.shields.io/github/v/release/yet1111/obsidian-theater?style=flat-square&color=F6D89B&label=Release" alt="Release" /></a>
+  <a href="https://github.com/yet1111/obsidian-theater/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/yet1111/obsidian-theater/ci.yml?style=flat-square&label=Android%20CI" alt="Android CI" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPL--3.0-blue?style=flat-square" alt="License: GPL-3.0" /></a>
   <img src="https://img.shields.io/badge/Android-10%2B%20(API%2029%2B)-30D158?style=flat-square" alt="Android 10+" />
 </p>
@@ -63,7 +63,7 @@
 ### 快速构建（零配置）
 
 ```bash
-git clone https://github.com/weiyewu09-glitch/obsidian-theater.git
+git clone https://github.com/yet1111/obsidian-theater.git
 cd obsidian-theater
 
 # 确保已配置 ANDROID_HOME（或复制 local.properties.example 为 local.properties 填写 sdk.dir）
